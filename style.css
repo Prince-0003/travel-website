@@ -1,0 +1,333 @@
+/* ----------------------------
+   GLOBAL RESET & BASE STYLES
+----------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: #333;
+  background: #fafafa;
+}
+
+h1, h2, h3 {
+  font-weight: bold;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.3s ease;
+}
+
+/* ----------------------------
+   NAVBAR
+----------------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #004466;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.navbar .logo {
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.navbar ul li a {
+  color: #fff;
+  position: relative;
+  padding: 5px;
+}
+
+.navbar ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -3px;
+  left: 0;
+  background: #ffcc00;
+  transition: width 0.3s;
+}
+
+.navbar ul li a:hover::after,
+.navbar ul li a.active::after {
+  width: 100%;
+}
+
+/* ----------------------------
+   HERO SECTION
+----------------------------- */
+.hero {
+  position: relative;
+  text-align: center;
+  color: white;
+  padding: 120px 20px;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4); /* dark overlay */
+}
+
+.hero h1, .hero p {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+/* ----------------------------
+   FEATURED DESTINATIONS
+----------------------------- */
+.destinations {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.destinations h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #004466;
+}
+
+.cards {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  width: 260px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 15px 0 8px;
+  color: #004466;
+}
+
+.card p {
+  padding: 0 15px 20px;
+  font-size: 0.95rem;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+}
+
+/* ----------------------------
+   ABOUT PAGE
+----------------------------- */
+.about-hero {
+  text-align: center;
+  color: white;
+  padding: 120px 20px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.about-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.about-hero h1 {
+  position: relative;
+  z-index: 1;
+  font-size: 2.8rem;
+}
+
+.about-content {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.about-content p {
+  max-width: 800px;
+  margin: auto;
+  font-size: 1.1rem;
+}
+
+.info-sections {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  gap: 20px;
+}
+
+.info-sections div {
+  width: 280px;
+  padding: 25px;
+  background: #f1f1f1;
+  border-radius: 10px;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.info-sections div h2 {
+  margin-bottom: 10px;
+  color: #004466;
+}
+
+.info-sections div:hover {
+  background: #e0f7fa;
+  transform: translateY(-5px);
+}
+
+/* ----------------------------
+   CONTACT PAGE
+----------------------------- */
+.contact {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.contact h1 {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  color: #004466;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 320px;
+  margin: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+input, select, textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border: 1px solid #004466;
+  outline: none;
+}
+
+button {
+  background: #004466;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ffcc00;
+  color: #000;
+}
+
+.contact-info {
+  margin-top: 40px;
+}
+
+.contact-info p {
+  margin-bottom: 8px;
+}
+
+.socials a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #004466;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.socials a:hover {
+  color: #ff6600;
+}
+
+/* ----------------------------
+   ANIMATIONS
+----------------------------- */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* ----------------------------
+   RESPONSIVE DESIGN
+----------------------------- */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  .info-sections {
+    flex-direction: column;
+    align-items: center;
+  }
+  .navbar ul {
+    flex-direction: column;
+    gap: 10px;
+    background: #004466;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .navbar {
+    flex-direction: column;
+  }
+}
